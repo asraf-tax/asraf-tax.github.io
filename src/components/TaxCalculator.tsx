@@ -1105,7 +1105,7 @@ export const TaxCalculator: React.FC<TaxCalculatorProps> = ({ onJumpToNode }) =>
               />
               <NumberField
                 label="Extra Pre-Tax 401(k)/HSA"
-                hint="W-2 থেকে বাদ হবে"
+                hint="Box 1-এ বাদ থাকে; বাড়তি হলে"
                 value={inputs.tpPreTax401kHsa}
                 onChange={(v) => setNum('tpPreTax401kHsa', v)}
               />

@@ -47,7 +47,7 @@ export const AuditAndCasesView: React.FC<AuditAndCasesViewProps> = ({ mode, onJu
               আপনার নোটের অডিট ও প্রো-লেভেল সংযোজন ({AUDIT_CORRECTIONS.length} Findings)
             </h1>
             <p className="text-sm text-slate-600 mt-1">
-              আপনার দেওয়া মূল তথ্যের অধিকাংশই (২০২৬-এর $16,100 / $24,150 / $32,200 স্ট্যান্ডার্ড ডিডাকশন ও $5,300 QR সীমা) সঠিক। তবে বাস্তব প্র্যাকটিসে যে ১২টি সূক্ষ্ম ভুল, ৬-মাস বনাম ১২-মাস বিভ্রান্তি এবং মিসিং টপিক (Form 2441, 8615, 8606, 4868, Rental $25k) অডিটে সমস্যা তৈরি করে, সেগুলো নিচে সংশোধন করা হলো।
+              আপনার দেওয়া মূল তথ্যের অধিকাংশই (২০২৬-এর $16,100 / $24,150 / $32,200 স্ট্যান্ডার্ড ডিডাকশন ও $5,300 QR সীমা) সঠিক। তবে বাস্তব প্র্যাকটিসে যে {AUDIT_CORRECTIONS.length}টি সূক্ষ্ম ভুল, ৬-মাস বনাম ১২-মাস বিভ্রান্তি এবং মিসিং টপিক (Form 2441, 8615, 8606, 4868, FBAR, Crypto, 1099-G, Rental $25k) অডিটে সমস্যা তৈরি করে, সেগুলো নিচে সংশোধন করা হলো।
             </p>
           </div>
 
@@ -145,13 +145,13 @@ export const AuditAndCasesView: React.FC<AuditAndCasesViewProps> = ({ mode, onJu
             প্রো-লেভেল ক্রিটিক্যাল ট্যাক্স কেস স্টাডি ({CRITICAL_CASES.length} Scenarios Top Preparers Miss)
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            বাস্তব জীবনে অভিজ্ঞ প্রিপেয়ারাররাও যেখানে ভুল করেন—NRA+EITC, MFS ৬-মাস বনাম ১২-মাস, Backdoor Roth (8606), Spousal IRA Wash Sale, Kiddie Tax (8615), Rental Loss ও Form 8332। নিজে সমাধান করে যাচাই করুন।
+            অভিজ্ঞ প্রিপেয়ারাররা যেখানে ধরা খান (NRA+EITC, Backdoor Roth 8606, Wash Sale) এবং প্রতিদিন ঘটা কমন সিলি মিসটেক ($600-এর নিচে 1099, 1099-G, Crypto Swap, দুই W-2 Excess SS, Box 12 ডাবল ডিডাকশন)—সবগুলো নিজে সমাধান করে যাচাই করুন।
           </p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0 flex-wrap">
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
-            {['All', 'Critical', 'Expert', 'Advanced'].map((diff) => (
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
+            {['All', 'Common Trap', 'Critical', 'Expert', 'Advanced'].map((diff) => (
               <button
                 key={diff}
                 type="button"
@@ -199,7 +199,13 @@ export const AuditAndCasesView: React.FC<AuditAndCasesViewProps> = ({ mode, onJu
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <span className="font-semibold text-rose-700">{c.difficulty} Case</span>
+                    <span
+                      className={`font-semibold ${
+                        c.difficulty === 'Common Trap' ? 'text-amber-700' : 'text-rose-700'
+                      }`}
+                    >
+                      {c.difficulty} Case
+                    </span>
                     <span aria-hidden="true">·</span>
                     <span>{c.connectedDomains.join(' · ')}</span>
                   </div>

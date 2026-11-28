@@ -8,6 +8,7 @@ import { InteractiveInfographic } from './components/InteractiveInfographic';
 import { DecisionMatrix } from './components/DecisionMatrix';
 import { AuditAndCasesView } from './components/AuditAndCasesView';
 import { TaxCalculator } from './components/TaxCalculator';
+import { AUDIT_CORRECTIONS, CRITICAL_CASES } from './data/auditAndCases';
 
 type ActiveView = 'graph' | 'matrix' | 'calculator' | 'audit' | 'cases';
 
@@ -81,8 +82,8 @@ export default function App() {
           { id: 'graph', label: 'Graph' },
           { id: 'matrix', label: 'Matrix' },
           { id: 'calculator', label: 'Calc' },
-          { id: 'audit', label: 'Audit (12)' },
-          { id: 'cases', label: 'Cases (15)' },
+          { id: 'audit', label: `Audit (${AUDIT_CORRECTIONS.length})` },
+          { id: 'cases', label: `Cases (${CRITICAL_CASES.length})` },
         ].map((tab) => {
           const active = activeView === tab.id;
           return (

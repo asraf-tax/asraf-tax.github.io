@@ -13,7 +13,7 @@ export interface CriticalCase {
   id: string;
   titleEn: string;
   titleBn: string;
-  difficulty: 'Critical' | 'Advanced' | 'Expert';
+  difficulty: 'Common Trap' | 'Critical' | 'Advanced' | 'Expert';
   clientFactsBn: string[];
   questionBn: string;
   options: string[];
@@ -194,6 +194,71 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
       'এই দুটি নিয়ম না জানলে ক্লায়েন্টকে অযথা আন্ডারপেমেন্ট পেনাল্টি ও অসংশোধনযোগ্য ফাইলিং স্ট্যাটাসে আটকে দেবেন।',
     irsRef: 'IRC §6654 · Form 4868 · Form 1040-X',
     linkedNodeId: 'pay_extension_amend',
+  },
+  {
+    id: 'audit_13',
+    topicBn: '১৩. $600-এর নিচে Zelle/Cash আয় ও দুই W-2 জবে Excess Social Security Credit',
+    severity: 'Error Fixed',
+    userNoteQuote:
+      'অনেকেই মনে করেন 1099-NEC বা 1099-K না পেলে ($600-এর নিচে হলে) আয় দেখাতে হয় না; এবং দুটি জব থেকে বেশি SS ট্যাক্স কাটা হলে তা রিটার্নে ফেরত চাওয়ার নিয়ম উল্লেখ ছিল না।',
+    irsCorrectionBn:
+      'IRS-এর নিয়মে 1099-NEC/K ইস্যু হওয়ার সীমা পেয়ারের জন্য, করদাতার জন্য নয়! ক্লায়েন্ট Zelle/Venmo বা ক্যাশে মাত্র $350 আয় করলেও তা ১ম ডলার থেকেই ট্যাক্সেবল (এবং নিট লাভ >=$400 হলে Schedule SE বসবে)। অন্যদিকে এক বছরে দুটি আলাদা কোম্পানিতে কাজ করে মোট W-2 আয় ২০২৬-এর $184,500 সীমা ছাড়ালে উভয় কোম্পানিই ৬.২% SS ট্যাক্স কেটে নেয়—ওই অতিরিক্ত টাকা অবশ্যই Schedule 3, Line 11-এ ফেরত নিতে হবে!',
+    whyItMattersBn:
+      'Zelle-র আয় গোপন করলে অডিটে জরিমানা হয়, আর Schedule 3 Line 11 ভুলে গেলে ক্লায়েন্টের হাজার হাজার ডলার অতিরিক্ত কাটা SS ট্যাক্স IRS-এর কাছে আটকে থাকে।',
+    irsRef: 'IRC §61 · §1402 · Schedule 3 Line 11',
+    linkedNodeId: 'inc_w2',
+  },
+  {
+    id: 'audit_14',
+    topicBn: '১৪. State Tax Refund (Form 1099-G) অন্ধভাবে Income-এ যোগ করা (Tax Benefit Rule)',
+    severity: 'Error Fixed',
+    userNoteQuote:
+      'Form 1099-G (Box 2 State/Local Tax Refund) পেলেই অনেকেই তা সরাসরি Schedule 1 Line 1-এ আয় হিসেবে বসিয়ে দেন।',
+    irsCorrectionBn:
+      'Tax Benefit Rule (IRC §111) অনুযায়ী, ক্লায়েন্ট যদি আগের বছর Standard Deduction নিয়ে থাকেন (Schedule A Itemize না করে থাকেন), তবে তাঁর State Tax Refund 100% ট্যাক্স-ফ্রি ($0 taxable)! আর আগের বছর Itemize করলেও যদি তিনি $10,000+ SALT ক্যাপে আটকে থাকেন, তবে State Refund-এর পুরোটা বা অংশবিশেষ ট্যাক্সেবল নাও হতে পারে।',
+    whyItMattersBn:
+      'প্রায় ৮০–৯০% ক্লায়েন্ট Standard Deduction নেন—অথচ নতুন প্রিপেয়ারাররা 1099-G দেখেই ইনকামে বসিয়ে দিয়ে ক্লায়েন্টের কাছ থেকে অন্যায়ভাবে বাড়তি ফেডারেল ট্যাক্স আদায় করান!',
+    irsRef: 'IRC §111 · IRS Pub 525 · Schedule 1 Line 1',
+    linkedNodeId: 'dc_itemized',
+  },
+  {
+    id: 'audit_15',
+    topicBn: '১৫. Crypto Swap, Staking ও Airdrop: ব্যাংকে টাকা না তুললেও ট্যাক্সেবল!',
+    severity: 'Critical Nuance Added',
+    userNoteQuote:
+      'অনেক ক্লায়েন্ট বলেন: "আমি তো Coinbase/Binance থেকে ব্যাংকে কোনো ডলার তুলিনি, শুধু Bitcoin থেকে Ethereum-এ swap করেছি।"',
+    irsCorrectionBn:
+      'IRS Notice 2014-21 ও Form 1099-DA নিয়ম অনুযায়ী, এক ক্রিপ্টোকারেন্সি দিয়ে আরেক ক্রিপ্টো কেনা (Crypto-to-Crypto Swap বা USDC-তে বদলানো) হলো সম্পদ বিক্রি—তাতে সাথে সাথেই Capital Gain/Loss (Form 8949) হয়! এছাড়া Staking Reward বা Airdrop যেদিন ওয়ালেটে আসে সেদিনের বাজারমূল্য অনুযায়ী Ordinary Income (Schedule 1) হিসেবে ট্যাক্সেবল।',
+    whyItMattersBn:
+      'Form 1040-এর প্রথম পাতার Digital Assets প্রশ্নে "No" দিয়ে দিলে এবং 1099-DA-র সাথে না মিললে সরাসরি IRS অডিট ও CP2000 নোটিশ আসে।',
+    irsRef: 'IRS Notice 2014-21 · Form 8949 · Form 1099-DA',
+    linkedNodeId: 'inc_cap_gains',
+  },
+  {
+    id: 'audit_16',
+    topicBn: '১৬. বিদেশি ব্যাংক অ্যাকাউন্ট (FBAR / FinCEN 114): $10,000 সামগ্রিক সীমা ও Schedule B',
+    severity: 'Critical Nuance Added',
+    userNoteQuote:
+      'অনেকে ভাবেন বিদেশে প্রতিটি অ্যাকাউন্টে $10,000 না থাকলে বা অ্যাকাউন্ট বাংলাদেশে হলে জানাতে হয় না।',
+    irsCorrectionBn:
+      'বছরের যেকোনো একটি দিনেও যদি আমেরিকার বাইরের আপনার সব ব্যাংক অ্যাকাউন্ট (বাংলাদেশ, UK, কানাডা ইত্যাদি—সঞ্চয়পত্র/DPS সহ) মিলে সর্বোচ্চ ব্যালেন্সের যোগফল >$10,000 হয় (যেমন ৩টি অ্যাকাউন্টে $4k + $4k + $3k = $11k), তবে FinCEN Form 114 (FBAR) বাধ্যতামূলক এবং Form 1040 Schedule B Part III-তে "Yes" দিতে হবে! (সর্বোচ্চ জরিমানা প্রতি রিপোর্টে $10,000+ থেকে অ্যাকাউন্টের ৫০% পর্যন্ত)।',
+    whyItMattersBn:
+      'প্রবাসী বাংলাদেশি ও অভিবাসী ক্লায়েন্টদের দেশে থাকা যৌথ বা পারিবারিক অ্যাকাউন্ট প্রায়ই মিস হয়ে যায়—যার পেনাল্টি মূল ট্যাক্সের চেয়েও ভয়াবহ।',
+    irsRef: '31 USC §5314 · FinCEN Form 114 · Schedule B Part III',
+    linkedNodeId: 'comp_fbar',
+  },
+  {
+    id: 'audit_17',
+    topicBn: '১৭. "একই ছাদের নিচে আলাদা রুমে থাকি" — এটি HOH-এর জন্য "Lived Apart" নয়!',
+    severity: 'Error Fixed',
+    userNoteQuote:
+      'বিবাহিত কিন্তু আলাদা থাকতে চাওয়া ক্লায়েন্টরা প্রায়ই বলেন: "আমরা এক বাসায় আলাদা রুমে থাকি ও খরচ আলাদা দিই, তাই HOH করে দিন।"',
+    irsCorrectionBn:
+      'IRC §7703(b) ও ট্যাক্স কোর্টের (যেমন Chavarria / Sydnes) রায় অনুযায়ী, স্বামী-স্ত্রী যদি বছরের শেষ ৬ মাসে একই ছাদের নিচে (same residence) বসবাস করেন—এমনকি আলাদা বেডরুমে থাকলেও বা খরচ ভাগ করে নিলেও—আইনগতভাবে তাঁরা "lived apart" হিসেবে গণ্য হন না! HOH পেতে হলে স্পাউসের ভিন্ন ঠিকানা/বাসস্থান থাকা বাধ্যতামূলক।',
+    whyItMattersBn:
+      'এই ভুলের কারণে Form 8867 Due Diligence ভঙ্গ হয় এবং প্রিপেয়ারারের ওপর প্রতি রিটার্নে $635+ জরিমানা আসতে পারে।',
+    irsRef: 'IRC §7703(b) · Treas. Reg. §1.7703-1 · Form 8867',
+    linkedNodeId: 'fs_hoh_unmarried',
   },
 ];
 
@@ -549,6 +614,121 @@ export const CRITICAL_CASES: CriticalCase[] = [
       'অসংখ্য প্রিপেয়ারার ও ক্লায়েন্ট দুটি জিনিস গুলিয়ে ফেলেন: (১) ১৮ বছরের চাকরিতে আপনি ১০০% Vested হন, কিন্তু পেনাল্টি-মুক্ত উত্তোলন নির্ভর করে বয়সের ওপর (৫৯.৫ বছর অথবা ৫৫ বছর বয়সে চাকরি ছাড়া—Rule of 55)—চাকরির মেয়াদের ওপর নয়! (২) প্রথম বাড়ি কেনার জন্য $10,000 পেনাল্টি-মুক্ত ছাড় শুধু IRA-তে আছে, 401(k)-তে নেই! (সমাধান ছিল পুরো ব্যালেন্স IRA-তে Direct Rollover করে তারপর IRA থেকে $10k নেওয়া)। (৩) চাকরি ছাড়ার পর রিটার্নের ডিউ ডেটের আগে লোন শোধ না করলে $20,000 Deemed Distribution (Code M) হয়ে ট্যাক্স + ১০% জরিমানা বসে।',
     formsRequired: ['Form 1099-R (Codes 1, G, M)', 'Form 5329', 'Form 1040 Line 5a/5b'],
     linkedNodeId: 'inc_401k_rules',
+  },
+  {
+    id: 'case_16',
+    titleEn: 'Case 16 (Common Silly Trap): Income Under $600 Without a 1099 Form',
+    titleBn: 'কেস ১৬ (কমন ভুল): "আমি তো $600-এর নিচে আয় করেছি, 1099 পাইনি—তাই দেখাব না!"',
+    difficulty: 'Common Trap',
+    clientFactsBn: [
+      'সাকিব ফুল-টাইম W-2 চাকরির ($52,000) পাশাপাশি ছুটির দিনে $450 DoorDash ডেলিভারি করেছেন এবং এক বন্ধুর ওয়েবসাইট বানিয়ে Zelle-তে $1,200 পেয়েছেন।',
+      'DoorDash ($450 < $600) এবং বন্ধু কেউই তাঁকে 1099-NEC বা 1099-K দেয়নি। সাকিব বলেন: "1099 না থাকলে তো দেখাতে হয় না, তাই শুধু W-2 দিন!"',
+    ],
+    questionBn: '1099 ফর্ম না পেলে এই $1,650 ($450 + $1,200) আয়ের ক্ষেত্রে সঠিক নিয়ম কী?',
+    options: [
+      'যেহেতু কোনো 1099 ইস্যু হয়নি, তাই $1,650 সম্পূর্ণ ট্যাক্স-ফ্রি',
+      'শুধু Zelle-র $1,200 দেখাতে হবে, DoorDash-এর $450 দেখাতে হবে না কারণ তা $600-এর কম',
+      'পুরো $1,650-ই Schedule C-তে Gross Income হিসেবে দেখাতে হবে এবং নিট লাভ >=$400 হওয়ায় Schedule SE (15.3%) ট্যাক্সও বসবে!',
+      'এটি Form 1040-এ Gift হিসেবে দেখানো যাবে',
+    ],
+    correctIndex: 2,
+    connectedDomains: ['Schedule C', '1099 Threshold Myth', 'Self-Employment Tax ($400 Threshold)'],
+    deepExplanationBn:
+      'খুবই কমন ও সাধারণ ভুল! 1099 ইস্যু করার সীমা ($600 বা $2,000/$5,000) কেবল পেয়ার কোম্পানির রিপোর্টিং নিয়ম—করদাতার ট্যাক্স মাফের সীমা নয়! IRS-এর নিয়মে সব আয় ১ম ডলার থেকেই রিপোর্টযোগ্য, এবং সব স্বাধীন কাজের নিট আয় মিলে $400 বা বেশি হলেই ১৫.৩% Self-Employment Tax (Schedule SE) দিতে হয় (তবে ডেলিভারির মাইল/খরচ Schedule C-তে বাদ দেওয়া যাবে)।',
+    formsRequired: ['Form 1040', 'Schedule C', 'Schedule SE'],
+    linkedNodeId: 'inc_sched_c',
+  },
+  {
+    id: 'case_17',
+    titleEn: 'Case 17 (Common Silly Trap): Two W-2 Jobs & Excess Social Security Tax Withheld',
+    titleBn: 'কেস ১৭ (কমন ভুল): বছরে দুটি W-2 জব ও অতিরিক্ত কাটা Social Security ট্যাক্স ফেরত না নেওয়া',
+    difficulty: 'Common Trap',
+    clientFactsBn: [
+      'জুন মাসে কোম্পানি বদল করায় আরিফের ২০২৬ সালে দুটি W-2 এসেছে: Job A-তে Box 1 = $120,000 (Box 4 SS Tax কাটা হয়েছে $7,440) এবং Job B-তে Box 1 = $100,000 (Box 4 SS Tax কাটা হয়েছে $6,200)।',
+      'আরিফের ২০২৬ মোট W-2 আয় $220,000, এবং ২০২৬-এর Social Security Wage Base হলো $184,500 (সর্বোচ্চ বার্ষিক SS ট্যাক্স $11,439)।',
+    ],
+    questionBn: 'দুটি কোম্পানি মিলে অতিরিক্ত কাটা $2,201 ($13,640 − $11,439) Social Security ট্যাক্স কীভাবে ফেরত পাওয়া যাবে?',
+    options: [
+      'Job B কোম্পানিকে বলে W-2 সংশোধন (W-2c) করাতে হবে—ট্যাক্স রিটার্নে কিছু করার নেই',
+      'Form 1040-এর Schedule 3, Line 11-এ $2,201 "Excess Social Security tax withheld" হিসেবে সরাসরি ক্রেডিট/রিফান্ড নিতে হবে!',
+      'স্পাউসের W-2 আয়ের সাথে যোগ করে কম দেখাতে হবে',
+      'অতিরিক্ত SS ট্যাক্স আর কখনো ফেরত পাওয়া যায় না',
+    ],
+    correctIndex: 1,
+    connectedDomains: ['W-2 Box 4', '2026 SS Wage Base ($184,500)', 'Schedule 3 Line 11 Credit'],
+    deepExplanationBn:
+      'অনেক প্রিপেয়ারারই শুধু W-2 Box 1 ও Box 2 (Federal Tax Withheld) দেখেন, Box 4 চেকই করেন না! প্রতিটি কোম্পানি আলাদাভাবে $184,500 পর্যন্ত ৬.২% কাটে—তাই এক বছরে জব বদলালে বা দুটি জব করলে মোট $184,500 সীমার ওপর অতিরিক্ত কাটা টাকা সরাসরি ট্যাক্স রিটার্নে Schedule 3, Line 11 দিয়ে রিফান্ড আসে! (তবে সতর্কতা: এটি প্রতিটি ব্যক্তির জন্য আলাদা—স্বামী ও স্ত্রীর W-2 যোগ করা যাবে না)।',
+    formsRequired: ['Form 1040', 'Schedule 3 (Line 11)', 'Both W-2s (Box 4)'],
+    linkedNodeId: 'inc_w2',
+  },
+  {
+    id: 'case_18',
+    titleEn: 'Case 18 (Common Silly Trap): Reporting 1099-G State Tax Refund After Standard Deduction',
+    titleBn: 'কেস ১৮ (কমন ভুল): আগের বছর Standard Deduction নিয়েও 1099-G State Refund-এ ট্যাক্স দেওয়া',
+    difficulty: 'Common Trap',
+    clientFactsBn: [
+      'নিলুফা (Single) ২০২৫ ট্যাক্স রিটার্নে $15,000+ Standard Deduction নিয়েছিলেন (Schedule A Itemize করেননি)।',
+      '২০২৬ সালের জানুয়ারিতে তাঁর স্টেট থেকে $1,600 স্টেট ট্যাক্স রিফান্ডের জন্য Form 1099-G (Box 2 = $1,600) আসে।',
+    ],
+    questionBn: '২০২৬-এর Form 1040-এ নিলুফার এই $1,600 স্টেট রিফান্ডের কত টাকা ট্যাক্সেবল হবে?',
+    options: [
+      'পুরো $1,600 Schedule 1 Line 1-এ ট্যাক্সেবল আয় হিসেবে যোগ করতে হবে',
+      '$0 (সম্পূর্ণ ট্যাক্স-ফ্রি)! কারণ আগের বছর Standard Deduction নেওয়ায় তিনি স্টেট ট্যাক্স থেকে কোনো ফেডারেল ডিডাকশন সুবিধা পাননি',
+      'অর্ধেক ($800) ট্যাক্সেবল হবে',
+      'শুধুমাত্র $600-এর অতিরিক্ত $1,000 ট্যাক্সেবল হবে',
+    ],
+    correctIndex: 1,
+    connectedDomains: ['Form 1099-G Box 2', 'Tax Benefit Rule (IRC §111)', 'Standard vs Itemized'],
+    deepExplanationBn:
+      'খুবই সিলি কিন্তু প্রতিদিন ঘটা একটি ভুল! ক্লায়েন্ট হাতে Form 1099-G নিয়ে এলেই অনেক জুনিয়র প্রিপেয়ারার Schedule 1 Line 1-এ টাকাটা বসিয়ে দেন। Tax Benefit Rule অনুযায়ী আগের বছর Standard Deduction নিলে State Tax Refund একদম $0 ট্যাক্সেবল—কারণ স্টেট ট্যাক্স দিয়ে আগে কোনো ফেডারেল ট্যাক্স কমানো হয়নি!',
+    formsRequired: ['Form 1099-G (Keep in file, $0 on Schedule 1 Line 1)'],
+    linkedNodeId: 'dc_itemized',
+  },
+  {
+    id: 'case_19',
+    titleEn: 'Case 19 (Common Silly Trap): Crypto-to-Crypto Swap & Missing Cost Basis',
+    titleBn: 'কেস ১৯ (কমন ভুল): "ব্যাংকে টাকা তুলিনি, শুধু Crypto Swap করেছি!" ও Cost Basis ফাঁদ',
+    difficulty: 'Common Trap',
+    clientFactsBn: [
+      'রাফি ২০২৫ সালে $10,000 দিয়ে Bitcoin কেনেন। ২০২৬ সালে Bitcoin-এর দাম $18,000 হলে তিনি ব্যাংকে কোনো টাকা না তুলেই Coinbase-এ পুরো Bitcoin দিয়ে $18,000-এর Ethereum কিনে (Swap) ফেলেন।',
+      'বছরের শেষে Ethereum-এর দাম কমে $15,000 হলে তিনি সব বিক্রি করে ব্যাংকে $15,000 তোলেন।',
+    ],
+    questionBn: 'রাফির ২০২৬ রিটার্নে Digital Assets প্রশ্ন ও Capital Gain/Loss কীভাবে দেখাতে হবে?',
+    options: [
+      'মোট পকেটে $5,000 লাভ হয়েছে, এবং Swap-এ ব্যাংকে টাকা না তোলায় শুধু বিক্রি দেখাতে হবে',
+      'Digital Assets প্রশ্নে "Yes" দিতে হবে; প্রথম Swap-এ +$8,000 Gain এবং পরের বিক্রিতে -$3,000 Loss (মোট +$5,000 নিট Gain) দুটো আলাদা ট্রানজ্যাকশন হিসেবে Form 8949-এ দেখাতে হবে!',
+      'Form 1099-DA-তে Cost Basis না থাকলে পুরো $15,000-ই লাভ ধরতে হবে',
+      'ব্যাংকে না তুললে Swap ট্যাক্সেবল হয় না',
+    ],
+    correctIndex: 1,
+    connectedDomains: ['Crypto Swap Taxable Event', 'Form 8949 Cost Basis', 'Form 1040 Digital Asset Question'],
+    deepExplanationBn:
+      'দুটি সিলি ভুল এখানে একসাথে হয়: (১) ক্রিপ্টো থেকে আরেক ক্রিপ্টোয় swap করলেই সেটি ট্যাক্সেবল বিক্রয় হিসেবে গণ্য হয়—ব্যাংকে ডলার তোলার প্রয়োজন নেই! (২) Swap করার সময় $18,000-এ Bitcoin বিক্রি হয়ে +$8,000 Gain হয় এবং Ethereum-এর নতুন Cost Basis হয় $18,000—তাই পরে $15,000-এ বিক্রি করলে -$3,000 Loss বাদ যায়। Cost Basis না বসালে প্রিপেয়ারাররা ভুল করে পুরো Proceeds-এর ওপর ট্যাক্স বসিয়ে দেন!',
+    formsRequired: ['Form 1040 (Digital Assets = Yes)', 'Form 8949', 'Schedule D', 'Form 1099-DA / 1099-B'],
+    linkedNodeId: 'inc_cap_gains',
+  },
+  {
+    id: 'case_20',
+    titleEn: 'Case 20 (Common Silly Trap): Double-Deducting W-2 Box 12 Code D (401k) or Code W (HSA)',
+    titleBn: 'কেস ২০ (কমন ভুল): W-2 Box 12-এর 401(k) বা HSA টাকা পুনরায় Form 1040 থেকে বাদ দেওয়া!',
+    difficulty: 'Common Trap',
+    clientFactsBn: [
+      'ফারজানার W-2 Box 1 (Wages) হলো $78,000। এছাড়া তাঁর W-2 Box 12-এ লেখা আছে Code D = $9,000 (401k) এবং Code W = $3,500 (Employer + Payroll HSA)।',
+      'ফারজানা বলেন: "আমি বেতন থেকে $9,000 401(k)-তে ও $3,500 HSA-তে রেখেছি—তাই $78,000 থেকে আরও $12,500 বাদ দিয়ে দিন!"',
+    ],
+    questionBn: 'প্রিপেয়ারার হিসেবে আপনার সঠিক কাজ কী হবে?',
+    options: [
+      'Schedule 1 থেকে $9,000 + Form 8889 দিয়ে আরও $3,500 ডিক্টাক্ট করতে হবে',
+      'কোনোটাই আবার বাদ দেওয়া যাবে না! W-2 Box 1 ($78,000)-এর ভেতর থেকে ইতিমধ্যেই Box 12 Code D ও Code W বাদ দেওয়া আছে—আবার বাদ দিলে অবৈধ ডাবল ডিডাকশন হবে (তবে Form 8889 অবশ্যই ফাইল করতে হবে)',
+      'শুধু 401(k) বাদ দেওয়া যাবে, HSA নয়',
+      'শুধু HSA বাদ দেওয়া যাবে, 401(k) নয়',
+    ],
+    correctIndex: 1,
+    connectedDomains: ['W-2 Box 1 vs Box 12', 'Code D (401k)', 'Code W (HSA)', 'Form 8889'],
+    deepExplanationBn:
+      'নতুন ট্যাক্স প্রিপেয়ারার ও সেলফ-ফাইলারদের সবচেয়ে পরিচিত সিলি মিসটেক! ক্লায়েন্টের আসল বেতন ছিল $90,500; এমপ্লয়ার $9,000 (401k) ও $3,500 (Payroll HSA) আগেই বাদ দিয়ে Box 1-এ $78,000 লিখে দিয়েছে! আবার Form 1040-এ বাদ দিলে ডাবল ডিডাকশন হয়ে সাথে সাথে IRS CP2000 অডিট নোটিশ আসবে। (শুধু নিজে ব্যক্তিগত ব্যাংক থেকে আলাদা HSA দিলে তবেই Form 8889 Line 2-এ ডিডাকশন মেলে; আর Code W থাকলে কিন্তু Form 8889 ফাইল করা বাধ্যতামূলক, নইলে পুরো $3,500-এ ট্যাক্স বসতে পারে!)।',
+    formsRequired: ['Form 1040', 'Form 8889 (Line 9 Employer Contribution = $3,500)', 'W-2 Box 12'],
+    linkedNodeId: 'dc_adj_hsa',
   },
 ];
 
