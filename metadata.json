@@ -1,0 +1,6 @@
+{
+  "name": "TaxAtlas 1040 — U.S. Tax Preparer Decision Matrix & Knowledge Graph",
+  "description": "Interactive cascading tax knowledge graph, filing status decision matrix, IRS rule audit, and critical real-world case studies for U.S. tax preparers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
